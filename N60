@@ -1,0 +1,91 @@
+-- [[ N60 ULTIMATE: CLEAN BUTTON VERSION ]] --
+
+local CoreGui = game:GetService("CoreGui")
+if CoreGui:FindFirstChild("N60_Ultimate") then CoreGui["N60_Ultimate"]:Destroy() end
+
+local sg = Instance.new("ScreenGui", CoreGui); sg.Name = "N60_Ultimate"
+
+-- [1] الخلفية الرئيسية (الأسود الفخم)
+local main = Instance.new("Frame", sg)
+main.Size = UDim2.new(0, 280, 0, 180)
+main.Position = UDim2.new(0.5, -140, 0.3, 0)
+main.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+main.BorderSizePixel = 0
+main.Active = true; main.Draggable = true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+local stroke = Instance.new("UIStroke", main)
+stroke.Color = Color3.fromRGB(30, 30, 30); stroke.Thickness = 3
+
+-- [2] العنوان
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, 0, 0, 40); title.BackgroundTransparency = 1
+title.Text = "N60"; title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.GothamBlack; title.TextSize = 22
+
+-- [3] الصفحة الأولى: صفحة التفعيل
+local page1 = Instance.new("Frame", main)
+page1.Size = UDim2.new(1, 0, 0.7, 0); page1.Position = UDim2.new(0, 0, 0.25, 0)
+page1.BackgroundTransparency = 1; page1.Visible = true
+
+local runBtn = Instance.new("TextButton", page1)
+runBtn.Size = UDim2.new(0.8, 0, 0, 50); runBtn.Position = UDim2.new(0.1, 0, 0.2, 0)
+runBtn.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+runBtn.Text = "تفعيل" -- تم تغيير الاسم هنا
+runBtn.TextColor3 = Color3.new(1, 1, 1); runBtn.Font = Enum.Font.GothamBold; runBtn.TextSize = 16
+Instance.new("UICorner", runBtn)
+Instance.new("UIStroke", runBtn).Color = Color3.fromRGB(50, 50, 50)
+
+runBtn.MouseButton1Click:Connect(function()
+    runBtn.Text = "تم التفعيل"
+    pcall(function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Source-Resolution-13992"))()
+    end)
+    task.wait(2)
+    runBtn.Text = "تفعيل"
+end)
+
+-- [4] الصفحة الثانية: صفحة الديسكورد
+local page2 = Instance.new("Frame", main)
+page2.Size = UDim2.new(1, 0, 0.7, 0); page2.Position = UDim2.new(0, 0, 0.25, 0)
+page2.BackgroundTransparency = 1; page2.Visible = false
+
+local infoTxt = Instance.new("TextLabel", page2)
+infoTxt.Size = UDim2.new(0.9, 0, 0.4, 0); infoTxt.Position = UDim2.new(0.05, 0, 0, 0)
+infoTxt.BackgroundTransparency = 1; infoTxt.Text = "شكرا لانك استخدمت السكربت يا حلو"
+infoTxt.TextColor3 = Color3.fromRGB(200, 200, 200); infoTxt.Font = Enum.Font.GothamBold; infoTxt.TextSize = 13
+
+local linkBtn = Instance.new("TextButton", page2)
+linkBtn.Size = UDim2.new(0.8, 0, 0, 40); linkBtn.Position = UDim2.new(0.1, 0, 0.45, 0)
+linkBtn.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+linkBtn.Text = "نسخ رابط ديسكورد"; linkBtn.TextColor3 = Color3.new(1, 1, 1)
+linkBtn.Font = Enum.Font.GothamBold; linkBtn.TextSize = 13; Instance.new("UICorner", linkBtn)
+
+linkBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard("https://discord.gg/JhaYDqjUT")
+        linkBtn.Text = "تم النسخ"
+    end
+    task.wait(2)
+    linkBtn.Text = "نسخ رابط ديسكورد"
+end)
+
+-- [5] زر التبديل
+local toggleBtn = Instance.new("TextButton", main)
+toggleBtn.Size = UDim2.new(0, 35, 0, 35); toggleBtn.Position = UDim2.new(0.85, -5, 0.05, 5)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 20); toggleBtn.Text = ">"
+toggleBtn.TextColor3 = Color3.new(1,1,1); Instance.new("UICorner", toggleBtn)
+
+local currentPage = 1
+toggleBtn.MouseButton1Click:Connect(function()
+    if currentPage == 1 then
+        page1.Visible = false
+        page2.Visible = true
+        toggleBtn.Text = "<"
+        currentPage = 2
+    else
+        page1.Visible = true
+        page2.Visible = false
+        toggleBtn.Text = ">"
+        currentPage = 1
+    end
+end)
